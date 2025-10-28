@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coffee Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>☕ Nayyar’s Coffee Shop</h1>
+
+    <h2>Menu</h2>
+    <div class="menu">
+  {% for coffee in menu %}
+    <div class="card">
+      <h3>{{ coffee.name }}</h3>
+      <p>${{ coffee.price }}</p>
+      <a href="{{ url_for('add_item', item_id=loop.index0) }}" class="btn">Add</a>
+    </div>
+  {% endfor %}
+</div>
+
+    <h2>Your Order</h2>
+    {% if order %}
+      <ul>
+        {% for item in order %}
+          <li>{{ item.name }} - ${{ item.price }}</li>
+        {% endfor %}
+      </ul>
+      <p class="total">Total: ${{ '%.2f'|format(total) }}</p>
+      <a href="{{ url_for('clear_order') }}" class="btn danger">Clear Order</a>
+    {% else %}
+    <p> Please add your menu</p>
+      <p>No items in your order yet.</p>
+    {% endif %}
+  </div>
+  <form action="{{ url_for('checkout') }}" method="POST">
+  <button type="submit" class="btn primary">Proceed Order</button>
+</form>
+
+</body>
+</html>
